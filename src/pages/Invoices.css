@@ -1,0 +1,283 @@
+.invoices-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    text-align: left;
+}
+
+.invoice-table th {
+    padding: 16px 24px;
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.invoice-table td {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
+}
+
+.text-error {
+    color: var(--error);
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.pending-payment {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.status-badge.overdue {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.large-modal {
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.invoice-preview-modal {
+    width: 50%;
+    max-width: 800px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px !important;
+    background: rgba(100, 100, 100, 0.4) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden !important; /* Force no scrolling as requested */
+}
+
+.preview-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -60px;
+    flex-shrink: 0;
+}
+
+.preview-scale-wrapper {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important; /* Force no scrolling */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 10px;
+}
+
+.preview-scale-wrapper .modern-invoice {
+    transform: scale(0.65); /* Smaller scale to fit full page */
+    transform-origin: top center;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.close-btn.circle {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.invoice-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-section h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-row {
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.flex-2 {
+    flex: 2;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.icon-btn-danger {
+    background: #fee2e2;
+    border: none;
+    color: #991b1b;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn-danger:hover {
+    background: #fecaca;
+}
+
+.small-modal {
+    max-width: 400px;
+}
+
+.share-modal .modal-header {
+    margin-bottom: 24px;
+}
+
+.share-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    padding: 10px 0;
+}
+
+.share-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.share-btn .icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.share-btn.whatsapp .icon-wrapper {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.share-btn.email .icon-wrapper {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.share-btn.export .icon-wrapper {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.share-btn.image .icon-wrapper {
+    background: #fae8ff;
+    color: #a21caf;
+}
+
+.share-btn.jpg .icon-wrapper {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.share-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.share-btn:hover .icon-wrapper {
+    transform: scale(1.1);
+}
+
+.share-btn span {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.875rem;
+}
+
+.icon-btn-small.danger {
+    color: #ef4444;
+}
+
+.icon-btn-small.danger:hover {
+    background: #fee2e2;
+}
+
+.empty-table {
+    padding: 80px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-muted);
+}
